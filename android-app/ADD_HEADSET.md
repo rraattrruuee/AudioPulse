@@ -1,46 +1,48 @@
-# Ajouter un nouveau casque dans AudioPulse
+# Adding a New Headset to AudioPulse
 
-L'architecture multi-casque est regroupée dans le paquet `fr.ch720n.pulse.device`.
-L'identifiant de paquet (`fr.ch720n.pulse`) est conservé pour ne pas perdre vos réglages,
-automatisations ni autorisations Android lors des mises à jour.
+[![English](https://img.shields.io/badge/Language-English-2563EB?style=flat-square)](ADD_HEADSET.md)
+[![Français](https://img.shields.io/badge/Langue-Fran%C3%A7ais-1E293B?style=flat-square)](ADD_HEADSET.fr.md)
 
-## 1. Casque Bluetooth standard (EQ 10 bandes, AutoEq, boutons 2×/3×, Like, automatisations)
+The multi-headset architecture lives in the `fr.ch720n.pulse.device` package.
+The application package ID (`fr.ch720n.pulse`) is intentionally kept so updates preserve existing user settings, automations, and Android permissions.
 
-Ajoutez simplement une entrée `HeadsetProfile` dans `HeadsetProfileRegistry.kt` :
+## 1. Standard Bluetooth Headset (10-band EQ, AutoEq, 1×/2×/3× buttons, Like, automations)
+
+Add a `HeadsetProfile` entry in `HeadsetProfileRegistry.kt`:
 
 ```kotlin
 HeadsetProfile(
-    id = "mon_casque",
-    displayName = "Nom du modèle",
-    brand = "Marque",
+    id = "my_headset",
+    displayName = "Model Name",
+    brand = "Brand",
     protocol = HeadsetProtocol.GENERIC_BLUETOOTH,
-    matchPatterns = listOf("NOM_BLUETOOTH"),
+    matchPatterns = listOf("BLUETOOTH_NAME"),
     capabilities = HeadsetCapabilitiesSpec(
         supportsMultiTap = true,
         supportsLikeTrack = true
     ),
     defaultAutoEqPresetId = "flat",
-    // Optionnel : courbe AutoEq 10 bandes (31, 63, 125, 250, 500, 1k, 2k, 4k, 8k, 16k Hz)
+    // Optional: 10-band AutoEq curve (31, 63, 125, 250, 500, 1k, 2k, 4k, 8k, 16k Hz)
     autoEqBandsDb = listOf(0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f, 0f),
     imageResKey = "generic"
 )
 ```
 
-Tout casque non listé est aussi automatiquement géré par `GenericBluetoothDriver`
-(batterie Bluetooth standard, égaliseur 10 bandes, AutoEq, boutons 2×/3×, Like et automatisations).
+Any unlisted Bluetooth headset is also automatically supported via `GenericBluetoothDriver`
+(standard Bluetooth battery reading, 10-band EQ, AutoEq, buttons, Like, and automations).
 
-## 2. Casque Sony Tandem v2 (ANC, son ambiant, cycle NC/AMB, EQ matériel)
+## 2. Sony Tandem v2 Headset (ANC, ambient sound, NC/AMB cycle, hardware EQ)
 
-Utilisez `protocol = HeadsetProtocol.SONY_TANDEM_V2` avec les capacités adaptées dans
-`HeadsetCapabilitiesSpec`. Les opcodes supportés par le modèle sont détectés automatiquement
-pendant le handshake `CONNECT_RET_SUPPORT_FUNCTION`.
+Use `protocol = HeadsetProtocol.SONY_TANDEM_V2` with the appropriate flags in
+`HeadsetCapabilitiesSpec`. Supported opcodes are auto-probed during the
+`CONNECT_RET_SUPPORT_FUNCTION` handshake.
 
-## 3. Nouveau protocole constructeur (Bose, Sennheiser, Samsung, etc.)
+## 3. New Vendor Protocol (Bose, Sennheiser, Samsung, etc.)
 
-1. Ajoutez un membre dans `enum class HeadsetProtocol` (`HeadsetProfile.kt`).
-2. Implémentez l'interface `HeadsetDriver` (`HeadsetDriver.kt`).
-3. Enregistrez votre pilote au démarrage :
+1. Add a new entry to `enum class HeadsetProtocol` (`HeadsetProfile.kt`).
+2. Implement the `HeadsetDriver` interface (`HeadsetDriver.kt`).
+3. Register your driver at startup:
    ```kotlin
-   HeadsetProfileRegistry.registerDriver(MonNouveauDriver())
+   HeadsetProfileRegistry.registerDriver(MyNewDriver())
    ```
-4. Ajoutez un ou plusieurs `HeadsetProfile` pointant vers ce protocole (en dur ou via `HeadsetProfileRegistry.registerProfile(...)`).
+4. Add one or more `HeadsetProfile` entries referencing that protocol (built-in or via `HeadsetProfileRegistry.registerProfile(...)`).

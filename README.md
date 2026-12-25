@@ -1,94 +1,98 @@
 # AudioPulse
 
-Application Android compagnon ultra-rapide et modulaire pour casques Bluetooth (**Sony Tandem v2** et **Bluetooth universel**), conçue en Kotlin + Jetpack Compose + Material 3.
+[![English](https://img.shields.io/badge/Language-English-2563EB?style=flat-square)](README.md)
+[![Français](https://img.shields.io/badge/Langue-Fran%C3%A7ais-1E293B?style=flat-square)](README.fr.md)
 
-> **Avertissement** : Aucun fichier APK, binaire, firmware ou ressource propriétaire de Sony n'est inclus dans ce dépôt. Les trames du protocole Tandem v2 sont documentées et implémentées indépendamment à des fins d'interopérabilité personnelle.
+Ultra-fast, modular Android companion app for Bluetooth headphones (**Sony Tandem v2** and **universal Bluetooth**), built with Kotlin, Jetpack Compose, and Material 3.
 
-## Fonctionnalités principales
+> **Disclaimer**: No proprietary Sony APK, binary, firmware, or asset is included in this repository. Tandem v2 protocol frames are independently documented and implemented for personal interoperability.
 
-- **Contrôle instantané ANC / Son ambiant / Off** via RFCOMM Tandem v2 (latence ~50–100 ms), notification persistante sombre 2×2 et tuile des Paramètres rapides Android.
-- **Reprogrammation native du cycle NC/AMB** (`0x30`) sur les casques Sony compatibles (`ANC → Ambiant → Off`, `ANC ↔ Ambiant`, `ANC ↔ Off`, `Ambiant ↔ Off`).
-- **Égaliseur intégré style Wavelet (3 couches cumulables)** basé sur `DynamicsProcessing` :
-  1. **Correction AutoEq** indépendante (ON/OFF + intensité `0–150 %`, courbe Harman adaptée au profil du casque).
-  2. **Égaliseur graphique 10 bandes** (`Neutre`, `Basses +`, `Chaleureux`, `Voix`, `Cinéma`, `Perso`).
-  3. **Bass Boost DSP** intégré (`31 / 63 / 125 Hz`, jusqu'à `+10 dB`) + limiteur anti-saturation.
-  - Filtrage par sortie audio : **Casque actif uniquement**, **Tout casque Bluetooth** ou **Toutes sorties audio**.
-  - Repli automatique vers `Equalizer` système 5 bandes si `DynamicsProcessing` est indisponible.
-- **Actions & raccourcis boutons** :
-  - `1×`, `2×`, `3×` Lecture/Pause, `Bouton NC/AMB`, `Appui long Lecture / Assistant vocal` (partagé avec Google Assistant).
-  - `Appui long NC/AMB` affiché automatiquement uniquement sur les casques compatibles (`0x86`).
-  - Actions Android : ouvrir une app (sélecteur avec recherche, icônes réelles et catégories), **Liker la musique en cours** (via `PlaybackState.CustomAction`, `Rating` Android ou action de notification), lampe torche, Ne pas déranger, silence, cycle ANC, URI/Intent personnalisé.
-- **Automatisations** (aucune règle par défaut à l'installation) : déclenchement selon localisation, notifications, mode silencieux / Ne pas déranger, événements système ou broadcast externe (`fr.ch720n.pulse.AUTOMATION`).
-- **Architecture multi-casque extensible** : pilote Sony Tandem v2 + pilote `GenericBluetoothDriver` compatible avec tout casque/écouteurs Bluetooth (batterie standard, EQ 10 bandes, boutons, Like, automatisations).
+## Key Features
 
-## Casques intégrés
+- **Instant ANC / Ambient / Off control** over RFCOMM Tandem v2 (~50–100 ms latency), dark 2×2 persistent notification, and Android Quick Settings tile.
+- **Native NC/AMB button cycle remapping** (`0x30`) on compatible Sony headsets (`ANC → Ambient → Off`, `ANC ↔ Ambient`, `ANC ↔ Off`, `Ambient ↔ Off`).
+- **Embedded Wavelet-style 3-layer equalizer** powered by `DynamicsProcessing`:
+  1. **AutoEq correction** — independent ON/OFF toggle + `0–150%` intensity slider (Harman target curve per headset profile).
+  2. **10-band graphic EQ** — `Flat`, `Bass +`, `Warm`, `Vocal`, `Cinema`, `Custom`.
+  3. **DSP Bass Boost** — integrated float-precision low-shelf boost (`31 / 63 / 125 Hz`, up to `+10 dB`) + soft anti-clipping limiter.
+  - Per-output routing: **Active headset only**, **Any Bluetooth headset**, or **All audio outputs**.
+  - Automatic fallback to the 5-band Android `Equalizer` if `DynamicsProcessing` is unavailable.
+- **Button remapping & Android actions**:
+  - `1×`, `2×`, `3×` Play/Pause, `NC/AMB button`, and `Long-press Play / Voice Assistant` (shared cleanly with Google Assistant).
+  - `NC/AMB long press` shown automatically only on compatible headsets (`0x86`).
+  - Actions: open any app (searchable picker with real app icons & categories), **Like current track** (via `PlaybackState.CustomAction`, Android `Rating` API, or media notification action), flashlight, Do Not Disturb, silent mode, cycle ANC, custom URI/Intent.
+- **Automations** (zero default rules on fresh install): trigger rules from location, notifications, ringer/DND mode, system events, or external broadcasts (`fr.ch720n.pulse.AUTOMATION`).
+- **Extensible multi-headset architecture**: Sony Tandem v2 driver + `GenericBluetoothDriver` for any Bluetooth headphones/earbuds (standard battery level, 10-band EQ, buttons, Like, automations).
 
-| Famille | Exemples | Protocole | Statut |
+## Supported Headsets
+
+| Family | Examples | Protocol | Status |
 | --- | --- | --- | --- |
-| **Sony WH-CH720N** | `WH-CH720N` (testé en direct sur FW `1.1.4`) | Tandem v2 (RFCOMM) | **Officiel** |
-| Sony XM / CH | `WH-1000XM5`, `WH-1000XM4`, `WF-1000XM5`, `WH-CH520` | Tandem v2 (RFCOMM) | Bêta |
-| Sony générique | `WH-`, `WF-`, `LinkBuds`, `ULT WEAR` | Tandem v2 + repli universel | Bêta |
-| Autres marques | `1MORE HQ51`, `Bose`, `Sennheiser`, `Soundcore` & tout casque BT | Bluetooth universel (A2DP / AVRCP) | Bêta |
+| **Sony WH-CH720N** | `WH-CH720N` (live-tested on FW `1.1.4`) | Tandem v2 (RFCOMM) | **Official** |
+| Sony XM / CH | `WH-1000XM5`, `WH-1000XM4`, `WF-1000XM5`, `WH-CH520` | Tandem v2 (RFCOMM) | Beta |
+| Generic Sony | `WH-`, `WF-`, `LinkBuds`, `ULT WEAR` | Tandem v2 + universal fallback | Beta |
+| Other brands | `1MORE HQ51`, `Bose`, `Sennheiser`, `Soundcore` & any BT headset | Universal Bluetooth (A2DP / AVRCP) | Beta |
 
-Pour ajouter un nouveau modèle ou un nouveau protocole constructeur, consultez [android-app/ADD_HEADSET.md](android-app/ADD_HEADSET.md).
+To add a new model or vendor protocol, see [android-app/ADD_HEADSET.md](android-app/ADD_HEADSET.md) ([version française](android-app/ADD_HEADSET.fr.md)).
 
-## Limitations connues (matériel & Android 16)
+## Known Limitations (Hardware & Android 16)
 
-- Sur le **Sony WH-CH720N**, le firmware n'expose pas `ASSIGNABLE_SETTINGS (0x86)` :
-  - Il n'y a pas d'appui long programmable sur le bouton NC/AMB (le casque envoie uniquement `NCASM_NTFY` après avoir changé de mode).
-  - Le bouton Lecture/Pause envoie nativement `1× = PLAY/PAUSE`, `2× = NEXT`, `3× = PREVIOUS` (pas de `4×`/`5×` matériel).
-- Sur Android 14–16, lorsqu'un lecteur audio diffuse activement (ex. SimpMusic), Android épingle `Media button session` sur ce lecteur ; les raccourcis `2×`/`3×` sur Lecture/Pause peuvent donc être captés directement par ce lecteur pendant la lecture. Le bouton **NC/AMB** (RFCOMM) reste intercepté à tout moment.
+- On the **Sony WH-CH720N**, the firmware does not expose `ASSIGNABLE_SETTINGS (0x86)`:
+  - No programmable long press on the NC/AMB button (the headset only emits `NCASM_NTFY` after already switching modes internally).
+  - The Play/Pause button natively emits `1× = PLAY/PAUSE`, `2× = NEXT`, `3× = PREVIOUS` (no hardware `4×`/`5×`).
+- On Android 14–16, while a media player is actively outputting audio (e.g. SimpMusic), Android pins `Media button session` to that player, so AVRCP `2×`/`3×` presses on Play/Pause may go directly to the active player. The **NC/AMB** button (RFCOMM) remains intercepted at all times.
 
-## Structure du projet
+## Project Structure
 
 ```text
 android-app/
-├── ADD_HEADSET.md
+├── ADD_HEADSET.md          # Developer guide (EN)
+├── ADD_HEADSET.fr.md       # Developer guide (FR)
 ├── app/
 │   ├── build.gradle.kts
 │   └── src/main/java/fr/ch720n/pulse/
-│       ├── audio/        # EmbeddedEqEngine (DynamicsProcessing 3 couches)
-│       ├── data/         # HeadsetRepository, AppPreferences, AutomationStore
-│       ├── device/       # HeadsetProfile, HeadsetProfileRegistry, HeadsetDriver, GenericBluetoothDriver
-│       ├── model/        # Modèles d'état et d'automatisations
-│       ├── protocol/     # TandemV2Protocol
-│       ├── system/       # Service, notification, tuile, MediaSession, MultiTapDetector, actions
-│       └── ui/           # Écrans Jetpack Compose Material 3
+│       ├── audio/          # EmbeddedEqEngine (3-layer DynamicsProcessing)
+│       ├── data/           # HeadsetRepository, AppPreferences, AutomationStore
+│       ├── device/         # HeadsetProfile, HeadsetProfileRegistry, HeadsetDriver, GenericBluetoothDriver
+│       ├── model/          # State & automation models
+│       ├── protocol/       # TandemV2Protocol
+│       ├── system/         # ForegroundService, notification, tile, MediaSession, MultiTapDetector, actions
+│       └── ui/             # Jetpack Compose Material 3 screens
 ├── build.gradle.kts
 └── settings.gradle.kts
 ```
 
-*(L'identifiant de paquet `fr.ch720n.pulse` est conservé afin de préserver les mises à jour et autorisations Android des installations existantes.)*
+*(The package ID `fr.ch720n.pulse` is intentionally kept to preserve Android updates, saved settings, and granted permissions for existing installs.)*
 
-## Compiler le projet
+## Build from Source
 
-### Prérequis
+### Prerequisites
 - JDK 17+
 - Android SDK (`compileSdk = 36`, `minSdk = 30`, `targetSdk = 36`)
-- Variable d'environnement `ANDROID_HOME` (ou fichier `android-app/local.properties` contenant `sdk.dir=/chemin/vers/Android/Sdk`)
+- `ANDROID_HOME` environment variable (or `android-app/local.properties` containing `sdk.dir=/path/to/Android/Sdk`)
 
-### Build debug
+### Build Debug APK
 ```bash
 cd android-app
 ./gradlew assembleDebug
 ```
-L'APK est généré dans `android-app/app/build/outputs/apk/debug/app-debug.apk`.
+Output APK: `android-app/app/build/outputs/apk/debug/app-debug.apk`.
 
-### Installer via ADB
+### Install via ADB
 ```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Permissions Android utilisées
+## Android Permissions
 
-- `BLUETOOTH_CONNECT`, `BLUETOOTH_SCAN` (`neverForLocation`) : détection et connexion au casque.
-- `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE`, `POST_NOTIFICATIONS` : notification persistante à faible latence.
-- `MODIFY_AUDIO_SETTINGS` : attachement de l'égaliseur intégré `DynamicsProcessing`.
-- `ACCESS_NOTIFICATION_POLICY` (optionnel) : actions / automatisations Ne pas déranger & mode silencieux.
-- `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`, `ACCESS_BACKGROUND_LOCATION` (optionnel) : règles d'automatisation par localisation.
-- `NotificationListenerService` (optionnel) : automatisations sur notifications, action **Like** (`MediaSession`) et suivi du lecteur actif.
-- `AccessibilityService` minimal (`flagRequestFilterKeyEvents`, `canRetrieveWindowContent="false"`) (optionnel) : interception des touches média sans lire aucun contenu d'écran.
+- `BLUETOOTH_CONNECT`, `BLUETOOTH_SCAN` (`neverForLocation`): headset discovery and connection.
+- `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CONNECTED_DEVICE`, `POST_NOTIFICATIONS`: low-latency persistent notification.
+- `MODIFY_AUDIO_SETTINGS`: embedded `DynamicsProcessing` equalizer attachment.
+- `ACCESS_NOTIFICATION_POLICY` (optional): Do Not Disturb & ringer actions/automations.
+- `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`, `ACCESS_BACKGROUND_LOCATION` (optional): location-based automation rules.
+- `NotificationListenerService` (optional): notification triggers, **Like current track** (`MediaSession`), and active player tracking.
+- Minimal `AccessibilityService` (`flagRequestFilterKeyEvents`, `canRetrieveWindowContent="false"`) (optional): media key interception without reading any screen content.
 
-## Licence
+## License
 
-Distribué sous licence [MIT](LICENSE).
+Licensed under the [MIT License](LICENSE).
