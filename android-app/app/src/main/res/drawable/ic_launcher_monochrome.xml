@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Headband -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31,56 C31,41.5 41.3,31 54,31 C66.7,31 77,41.5 77,56"
+        android:strokeWidth="5.2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+    <!-- Left earcup -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M28,56 L36,56 C38.2,56 40,57.8 40,60 L40,71 C40,73.2 38.2,75 36,75 L31,75 C27.5,75 25,72 25,68 L25,61 C25,58.2 26.3,56 28,56 Z" />
+    <!-- Right earcup -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M72,56 L80,56 C81.7,56 83,58.2 83,61 L83,68 C83,72 80.5,75 77,75 L72,75 C69.8,75 68,73.2 68,71 L68,60 C68,57.8 69.8,56 72,56 Z" />
+    <!-- Acoustic pulse waveform -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M40,65 L45,65 L48,58 L52,72 L56,52 L60,71 L63,62 L65,65 L68,65"
+        android:strokeWidth="3.2"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

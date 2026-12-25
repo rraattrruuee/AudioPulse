@@ -1,0 +1,29 @@
+# Proprietary / reverse-engineering artifacts (NEVER commit)
+/apk/
+/extracted/
+*.apk
+*.aab
+*.dex
+
+# Signing secrets & local environment
+*.jks
+*.keystore
+local.properties
+android-app/local.properties
+
+# Gradle & Kotlin build caches
+.gradle/
+.kotlin/
+build/
+**/build/
+android-app/.gradle/
+android-app/.kotlin/
+android-app/build/
+android-app/app/build/
+
+# IDE & OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

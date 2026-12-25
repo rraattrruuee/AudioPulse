@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.CH720NPulse" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF9F9FF</item>
+        <item name="android:statusBarColor">#FFF9F9FF</item>
+        <item name="android:navigationBarColor">#FFF2F3FC</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

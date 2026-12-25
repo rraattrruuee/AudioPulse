@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">AudioPulse</string>
+    <string name="tile_label">AudioPulse ANC</string>
+    <string name="notif_channel_name">Contrôles instantanés casque</string>
+    <string name="notif_channel_desc">Notification persistante à accès immédiat (ANC, Son ambiant, Off, EQ)</string>
+    <string name="accessibility_service_desc">Intercepte uniquement les touches média de votre casque Bluetooth (double/triple appui) pour lancer vos actions Android. Aucun contenu d’écran n’est lu.</string>
+</resources>
