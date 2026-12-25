@@ -23,12 +23,12 @@ Application Android compagnon ultra-rapide et modulaire pour casques Bluetooth (
 
 ## Casques intégrés
 
-| Famille | Exemples | Protocole |
-| --- | --- | --- |
-| Sony WH-CH720N | `WH-CH720N` (testé en direct sur FW `1.1.4`) | Tandem v2 (RFCOMM) |
-| Sony XM / CH | `WH-1000XM5`, `WH-1000XM4`, `WF-1000XM5`, `WH-CH520` | Tandem v2 (RFCOMM) |
-| Sony générique | `WH-`, `WF-`, `LinkBuds`, `ULT WEAR` | Tandem v2 + repli universel |
-| Autres marques | `1MORE HQ51`, `Bose`, `Sennheiser`, `Soundcore` & tout casque BT | Bluetooth universel (A2DP / AVRCP) |
+| Famille | Exemples | Protocole | Statut |
+| --- | --- | --- | --- |
+| **Sony WH-CH720N** | `WH-CH720N` (testé en direct sur FW `1.1.4`) | Tandem v2 (RFCOMM) | **Officiel** |
+| Sony XM / CH | `WH-1000XM5`, `WH-1000XM4`, `WF-1000XM5`, `WH-CH520` | Tandem v2 (RFCOMM) | Bêta |
+| Sony générique | `WH-`, `WF-`, `LinkBuds`, `ULT WEAR` | Tandem v2 + repli universel | Bêta |
+| Autres marques | `1MORE HQ51`, `Bose`, `Sennheiser`, `Soundcore` & tout casque BT | Bluetooth universel (A2DP / AVRCP) | Bêta |
 
 Pour ajouter un nouveau modèle ou un nouveau protocole constructeur, consultez [android-app/ADD_HEADSET.md](android-app/ADD_HEADSET.md).
 
